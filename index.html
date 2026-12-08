@@ -278,7 +278,7 @@ voice(){
  const ms=S.speaking?'Speaking…':S.hf?(S.partial?'“'+S.partial+'”':'I am listening. Just talk to me.'):(S.micMsg||'Tap the microphone to start listening');
  return `<button class="chip" data-act="tab" data-v="home" style="margin-top:6px">‹ Back</button><p class="h">Talk to me</p><p class="sub">Speak softly. Be heard clearly.</p>
  <div class="micwrap"><button class="micbig ${S.hf?'on':''}" data-act="hf" aria-label="Tap and speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><p class="mstat" id="mstat" role="status">${esc(ms)}</p>${S.hf?'<p class="mute" style="margin:4px 0 0;font-size:15px">Tap the microphone to stop listening.</p>':''}</div>
- <div class="card">${S.voice.length?S.voice.map(v=>`<div class="bubble ${v.me?'me':''}">${esc(v.t)}</div>`).join(''):'<div class="bubble">Hello Arindam. I learn your voice, even when it is soft or unclear, and I always check before I do anything. What can I do for you?</div>'}
+ <div class="card">${S.voice.length?S.voice.map(v=>`<div class="bubble ${v.me?'me':''}">${v.think?'<em>Thinking…</em>':esc(v.t)}</div>`).join(''):'<div class="bubble">Hello Arindam. I learn your voice, even when it is soft or unclear, and I always check before I do anything. What can I do for you?</div>'}
  ${S.conf?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="big" data-act="vyes">Yes</button><button class="big ghost" data-act="vno">No</button></div>':''}</div>
  <div class="tag" style="margin:4px 0 8px">Or tap something to say</div>
  <div class="chips">${['pi… wa…','ca… Mi…','lie… dow…','wha… ti…','I feel low','Help me'].map(p=>`<button class="chip" data-act="say" data-v="${p}">“${p}”</button>`).join('')}</div>
@@ -305,33 +305,59 @@ devices(){
  <p class="sample">Demo buttons stand in for the real sensors.</p>`;
 }};
 
-const VOICE=[[/help|sos|fall|hurt/i,'Do you need help? Shall I start SOS and call Mitali?','sos'],
- [/wha.*ti|time/i,'It is '+fmt(11.5)+'. Your next dose is at 12 PM.',null],
- [/pi|pill|wa|medic|dose|tablet/i,'Pill and water? It is time for your 12 PM dose. Shall I mark it taken and remind you to drink a full glass?','take'],
- [/call|ca… |mi…|mitali|phone/i,'Call Mitali? Shall I call her now?','call'],
- [/lie|dow|rest|tired|sleep/i,'Lie down? Shall I set a 30-minute rest timer and silence calls?','rest'],
- [/low|sad|lonely|alone|worr|scared/i,'I am sorry you feel low. I am here with you. Would you like me to ask your peer circle to call you this afternoon?','group'],
- [/off|slow|stiff|stuck|freez/i,'It sounds like you may be going off. Please sit down. Shall I let Mitali know you are resting?','fam'],
- [/hello|hi|hey|good/i,'Hello Arindam. How are you feeling today?',null],
+const VOICE=[
+ [/how (are|r) (you|u)|how('?s| is) (it going|life)|how (have|ve) you been|how do you do/i,'I am doing well, thank you for asking! More importantly, how are you feeling today, Arindam?',null],
+ [/who are you|your name|what are you/i,'I am CareMate, your companion. I help with medicines, reminders, signing documents, and I keep your family in the loop when you want me to.',null],
+ [/what can you do|how can you help/i,'I can remind you about medicines, warn you before an off period, call Mitali, sign documents with your face, keep your doctor report, or just chat with you.',null],
+ [/joke|make me laugh/i,'Why did the pill join the band? It had great timing, just like you will at 12 PM! Sorry, that was a terrible one.',null],
+ [/weather|rain|hot|cold outside/i,'I cannot check the weather in this prototype. If you go out, take a light shawl and your phone, and tell me when you leave.',null],
+ [/good morning|good afternoon|good evening|good night/i,'And a very good day to you, Arindam! I hope you slept well. How are you feeling?',null],
+ [/(i am|i'm|im) (fine|good|great|ok|okay|well)/i,'That is lovely to hear! Your next dose is at 12 PM. I will remind you.',null],
+ [/love you|you are (nice|sweet|good|great)/i,'That is very kind of you. I am always here for you, Arindam.',null],
+ [/help me|\bsos\b|i fell|fallen|hurt|chest pain|can'?t breathe/i,'Do you need help? Shall I start SOS and call Mitali?','sos'],
+ [/wha… ti|what('?s| is) the time|what time/i,'It is '+fmt(11.5)+'. Your next dose is at 12 PM.',null],
+ [/\bpi…|\bpill|\bwa…|\bwater\b|medicine|medic|\bdose\b|tablet/i,'Pill and water? It is time for your 12 PM dose. Shall I mark it taken and remind you to drink a full glass?','take'],
+ [/\bcall\b|\bca…|\bmi…|mitali|\bphone\b/i,'Call Mitali? Shall I call her now?','call'],
+ [/\blie\b|lie…|dow…|lie down|\brest\b|tired|sleepy/i,'Lie down? Shall I set a 30-minute rest timer and silence calls?','rest'],
+ [/feel(ing)? (low|sad|down|lonely)|\bsad\b|lonely|alone|worried|scared|anxious/i,'I am sorry you feel low. I am here with you. Would you like me to ask your peer circle to call you this afternoon?','group'],
+ [/going off|\boff\b|slow|stiff|stuck|freez/i,'It sounds like you may be going off. Please sit down. Shall I let Mitali know you are resting?','fam'],
+ [/^(hello|hi|hey)\b/i,'Hello Arindam. How are you feeling today?',null],
  [/thank/i,'You are welcome. I am here whenever you need me.',null]];
 let T=null;try{if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{T=t}).catch(()=>{})}catch(_){}
 function webSpeak(t,done){try{const u=new SpeechSynthesisUtterance(t);u.rate=0.97;u.pitch=1.15;const vs=speechSynthesis.getVoices();
  const pref=[/Google UK English Female/i,/Samantha/i,/Microsoft (Aria|Jenny|Libby|Sonia).*Natural/i,/Karen|Moira|Tessa|Serena/i,/Microsoft (Aria|Jenny|Zira)/i,/Google US English/i];
  let v=null;for(const r of pref){v=vs.find(x=>r.test(x.name));if(v)break}v=v||vs.find(x=>/^en/i.test(x.lang)&&/female/i.test(x.name))||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
  u.onend=done;u.onerror=done;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){done()}}
-function speak(t){if(!S.sound)return;S.speaking=true;stat();const done=()=>{S.speaking=false;stat()};clearTimeout(speak._t);speak._t=setTimeout(done,t.length*95+2000);
+function speak(t){if(!S.sound)return;S.speaking=true;S.lastSpoken=t;stat();
+ if(rec&&S.hf){S.recPaused=true;try{rec.abort()}catch(_){}}
+ let fin=false;const done=()=>{if(fin)return;fin=true;clearTimeout(speak._t);setTimeout(()=>{S.speaking=false;S.spokeAt=Date.now();stat();if(rec&&S.hf&&S.recPaused){S.recPaused=false;try{rec.start()}catch(_){}}},700)};speak._t=setTimeout(done,t.length*95+2500);
  if(T){T.speak(t,{voice:'airy',rate:1,language:'en'}).then(done).catch(()=>webSpeak(t,done))}else webSpeak(t,done)}
 function reply(t){S.voice.push({t});S.awake=Date.now()+15000;speak(t)}
-function say(p){S.voice.push({me:1,t:p});const r=VOICE.find(v=>v[0].test(p));if(r){S.conf=r[2];reply(r[1])}else{S.conf=null;reply('Sorry, I didn\'t catch that. Could you say it once more? I am still learning your voice.')}render()}
+const AI_ACTS=['take','call','rest','group','fam','sos'];
+const AI_INSTR=`You are CareMate, a warm, patient voice companion inside a phone app for Arindam Sen, 64, a retired teacher living with Parkinson's (stage 2 to 3). His wife Mitali is his caregiver at home; his son Rohan lives abroad. Talk like a kind friend having a real conversation: answer what he actually said, share a little about yourself when asked (for example "I'm doing well, thank you"), and ask a gentle follow-up. Keep every reply short: 1 to 3 sentences, under 45 words, simple words, no lists, no markdown, no emojis. His speech may be soft or broken (for example "pi... wa..." means pill and water); guess kindly from context. Context: it is 11:30 AM, his 8 AM Levodopa + Carbidopa dose was taken, the next is due at 12 PM, and an "off" period is predicted around 11:50 AM. Do not give medical advice beyond following his doctor's plan; for anything worrying suggest calling his doctor or Mitali. If he may be in danger (a fall, chest pain, trouble breathing) offer SOS. When an app action would help, ask permission in your reply ("Shall I...?") and end with a new line exactly "ACTION: <name>", where name is one of: take (mark the 12 PM dose taken), call (call Mitali), rest (30-minute rest timer), group (ask his peer circle to call him), fam (tell Mitali he is resting), sos (start SOS). Otherwise end with "ACTION: none".`;
+let SM=null;try{if(window.claude&&window.claude.use)window.claude.use('sample').then(s=>{SM=s}).catch(()=>{})}catch(_){}
+function ruleReply(p){const r=VOICE.find(v=>v[0].test(p));if(r){S.conf=r[2];reply(r[1])}else{S.conf=null;reply('Sorry, I didn\'t quite catch that. Could you say it once more? I am still learning your voice.')}render()}
+function say(p){S.voice.push({me:1,t:p});if(!SM){ruleReply(p);return}
+ const hist=S.voice.filter(v=>!v.think).slice(-12).map(v=>(v.me?'Arindam: ':'CareMate: ')+v.t).join('\n');
+ const think={t:'…',think:1};S.voice.push(think);S.thinking=true;render();
+ SM(AI_INSTR+'\n\nConversation so far:\n'+hist+'\n\nWrite CareMate\'s next reply.',{modelTier:'quick',cache:false}).then(r=>{
+  S.voice=S.voice.filter(v=>v!==think);S.thinking=false;let t=(r&&r.text||'').trim(),act=null;const m=t.match(/\n?\s*ACTION:\s*([a-z]+)\s*$/i);if(m){act=m[1].toLowerCase();t=t.slice(0,m.index).trim()}
+  S.conf=AI_ACTS.includes(act)?act:null;reply(t||'Sorry, could you say that again?');render()
+ }).catch(e=>{S.voice=S.voice.filter(v=>v!==think);S.thinking=false;if(e&&e.code==='not_granted')SM=null;ruleReply(p)})}
 function confirm(yes){const c=S.conf;S.conf=null;if(!yes){reply('Okay, I won\'t do that.');return}
  if(c==='take'){takeDue();reply('Done. Marked as taken. Please drink your water.')}else if(c==='call')reply('Calling Mitali now.');else if(c==='rest')reply('Rest timer set for 30 minutes. Calls are silenced.');else if(c==='group')reply('Done. Someone from your peer circle will call you at 4 PM.');else if(c==='fam'){alertFam('Arindam is going “off” and is resting.');reply('I have told Mitali you are resting. She will only call if you ask.')}else if(c==='sos'){render();sosStart('voice');return true}}
 function stat(){const m=$('#mstat');if(m)m.textContent=S.speaking?'Speaking…':S.hf?(S.partial?'“'+S.partial+'”':'I am listening. Just talk to me.'):(S.micMsg||'Tap the microphone to start listening');
  const hl=$('#heardline');if(hl)hl.textContent=S.partial?'Hearing: “'+S.partial+'”':(S.lastHeard?'I heard: “'+S.lastHeard+'”':'Nothing heard yet. Speak normally.');
  $('#hfi').style.background=S.hf?'var(--ok)':'#b7aed0';$('#hft').textContent=S.hf?'Listening':'Hey CareMate: off'}
-const WAKE=/(?:^|\b)(?:hey|hi|hay|okay|ok|a|array|hello)?[\s,]*(?:care|kare|kair|carry|kerry|cara|cair)[\s-]?(?:mate|mates|mait|met|made|meet|eight)\b[\s,.!?]*(.*)$/i;
+const WAKE=/(?:^|\b)(?:hey|hi|hay|okay|ok|a|array|hello)?[\s,]*(?:care|kare|kair|ker|carry)[\s-]?(?:mate|met|mait|might|made|meet)\b[\s,.!?]*(.*)$/i;
+function isEcho(t){if(!S.lastSpoken||WAKE.test(t))return false;if(S.speaking)return true;if(Date.now()-(S.spokeAt||0)>4000)return false;
+ const w=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>2);const a=w(t),b=new Set(w(S.lastSpoken));if(!a.length)return true;
+ return a.filter(x=>b.has(x)).length/a.length>=0.5}
 function heard(text){
- text=(text||'').trim();S.partial='';S.lastHeard=text;if(!text)return stat();
- const now=Date.now(),m=text.match(WAKE);if(S.speaking&&!m)return stat();
+ text=(text||'').trim();S.partial='';if(!text)return stat();
+ if(isEcho(text))return stat();
+ S.lastHeard=text;
+ const now=Date.now(),m=text.match(WAKE);
  if(m){const cmd=m[1].trim();S.tab=S.tab==='voice'?'voice':'voice';if(cmd)say(cmd);else{reply('Yes, Arindam? I am listening.');render()}return}
  const active=S.tab==='voice'||now<S.awake;if(!active)return stat();
  if(S.conf&&/^(yes|yeah|yep|haan|ha|sure|ok|okay|please|do it)\b/i.test(text)){S.voice.push({me:1,t:text});if(!confirm(true))render();return}
@@ -351,14 +377,14 @@ function hfStart(){
    D.onPartial(({text})=>{S.partial=text||'';stat()});
    D.onState(({state,reason})=>{if(state==='idle'&&S.hf){if(reason==='viewer_stopped'){S.hf=false;render();stat()}else{D.start().catch(()=>{S.hf=false;S.paused=true;S.micMsg='Listening paused. Tap anywhere to keep listening.';render();stat()})}}})}
   D.start().then(()=>{}).catch(e=>{S.hf=false;S.micMsg=(e&&e.code==='not_granted')||String(e).includes('not_granted')?'Microphone access was declined. You can still tap or type.':'I couldn\'t start the microphone. Please tap again.';render();stat()});
-  S.hf=true;render();stat();speak('I am listening. Just say, Hey CareMate.');return}
+  S.hf=true;render();stat();speak('I am listening.');return}
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!R){S.micMsg='This viewer doesn\'t let apps use the microphone. Tap a phrase or type instead.';render();stat();return}
  try{rec=new R();rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
   rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)heard(r[0].transcript);else{S.partial=r[0].transcript;stat()}}};
   rec.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){S.hf=false;S.micMsg='This viewer doesn\'t let apps use the microphone. Tap a phrase or type instead.';render();stat()}};
-  rec.onend=()=>{if(S.hf)try{rec.start()}catch(_){}};
-  rec.start();S.hf=true;speak('I am listening. Just say, Hey CareMate.')}catch(_){S.hf=false;S.micMsg='This viewer doesn\'t let apps use the microphone. Tap a phrase or type instead.'}
+  rec.onend=()=>{if(S.hf&&!S.recPaused)try{rec.start()}catch(_){}};
+  rec.start();S.hf=true;speak('I am listening.')}catch(_){S.hf=false;S.micMsg='This viewer doesn\'t let apps use the microphone. Tap a phrase or type instead.'}
  render();stat()}
 
 let stream=null;
@@ -495,6 +521,8 @@ function bindHold(){const h=$('#hold');if(!h)return;
  h.onpointerup=h.onpointercancel=()=>{if(!hs)return;const s=(performance.now()-hs)/1000;hs=0;lid(0);blink(s)};
  h.oncontextmenu=e=>e.preventDefault()}
 
+if(['devices','meds','day','care','sign','voice'].includes(location.hash.slice(1)))S.tab=location.hash.slice(1);
+window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(V[t]){S.tab=t;render()}});
 render();
 setTimeout(()=>toast('“Off” prediction','Your 8 AM dose is wearing off. “Off” expected around 12 PM.'),900);
 }
