@@ -126,7 +126,110 @@ label.big{box-sizing:border-box}
 .padbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:16px;cursor:crosshair}
 .padline{position:absolute;left:16px;right:16px;bottom:34px;border-bottom:2px solid #d6ccf5;color:var(--mute);font-weight:700;pointer-events:none;line-height:0}
 .sigout{background:#fff;border-radius:14px;height:86px;margin:10px 0 0;display:grid;place-items:center;overflow:hidden}
-.sigout img{max-width:100%;max-height:100%}
+.sigout img{display:block;max-height:86px;max-width:100%;width:auto;height:auto}
+.view.fit{overflow:hidden;display:flex;flex-direction:column;padding-bottom:calc(env(safe-area-inset-bottom) + 112px)}
+.hhead .h{font-size:min(28px,3.8vh)}
+.hhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 clamp(8px,1.6vh,14px);flex-wrap:wrap}
+.pill2{background:var(--card);color:var(--pur2);font-weight:700;font-size:15px;padding:8px 14px;border-radius:99px}
+.qgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vh,14px)}
+.qb{border:0;border-radius:26px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.2vh,10px);box-shadow:0 6px 0 #0000001f;padding:6px;container-type:size;overflow:hidden}
+.qb svg{width:min(78px,46cqh,50cqw);height:min(78px,46cqh,50cqw);flex:none}
+.qb b{font-family:Montserrat;font-weight:800;font-size:min(34px,14.5cqw,27cqh);line-height:1.1;text-align:center;white-space:nowrap}
+.qb:active{transform:translateY(3px);box-shadow:0 3px 0 #0000001f}
+.qb.sosq{grid-column:1/-1;background:var(--sos);flex-direction:row;gap:18px}
+.qb.sosq b{font-size:min(36px,7cqw,36cqh)}
+.qb.sosq svg{width:min(60px,52cqh,12cqw);height:min(60px,52cqh,12cqw)}
+.qb.sosq{gap:min(16px,3cqw)}
+.whohome{background:var(--card);border-radius:20px;padding:10px 12px 12px;margin:2px 0 12px;flex:none}
+.whohome .tag{display:block;font-size:13px;margin:0 0 8px}
+.whohome .seg button{min-height:52px;font-size:18px}
+.cg .whohome{padding:8px 10px 10px;border-radius:16px;margin:2px 0 10px}
+.cg .whohome .tag{font-size:11px;margin-bottom:6px}
+.cg .whohome .seg button{min-height:40px;font-size:14px}
+
+
+/* caregiver: smaller, denser type so the two views look clearly different */
+.app.cg{font-size:15px;line-height:1.45}
+.cg .view{padding:2px 14px 104px}
+.cg .h{font-size:22px;margin:6px 0 0}
+.cg .sub{font-size:13.5px;margin:0 0 12px}
+.cg .sec{font-size:11.5px;margin:18px 0 8px;letter-spacing:.04em}
+.cg .card{padding:14px;border-radius:18px;margin-bottom:10px}
+.cg .tag{font-size:11px;letter-spacing:.04em}
+.cg .q{font-size:17px;margin:4px 0 6px}
+.cg .big{min-height:46px;font-size:15px;border-radius:14px;padding:10px 14px;margin-top:10px}
+.cg .chip{min-height:38px;font-size:13.5px;padding:6px 12px;border-width:2px;border-radius:12px}
+.cg .chips{gap:6px}
+.cg .li{padding:9px 0;font-size:14px;border-top-width:1px}
+.cg .st{font-size:11.5px;padding:3px 9px}
+.cg .dose{padding:10px 0;border-top-width:1px}
+.cg .dose .t{font-size:16px}
+.cg .fig{height:165px}
+.cg .fc{gap:5px}.cg .fc div{font-size:11px;padding:7px 2px;border-radius:10px}.cg .fc span{font-size:12.5px}
+.cg .mute{font-size:13.5px}
+.cg .sample{font-size:12px}
+.cg .nav{padding:6px 6px calc(env(safe-area-inset-bottom) + 8px)}
+.cg .nav button{min-height:56px;font-size:11.5px;border-radius:14px;gap:2px}
+.cg .nav svg{width:22px;height:22px}
+.cg .seg button{min-height:42px;font-size:14px;border-radius:12px}
+.cg input.t{font-size:15px;min-height:46px;padding:10px 12px;border-radius:12px;border-width:2px}
+.cg .read b{font-size:14px}.cg .demo button{min-height:44px;font-size:13px;border-radius:12px}
+.cg .bar{padding-top:calc(env(safe-area-inset-top) + 10px)}
+.cg .brand{font-size:17px}.cg .dot{font-size:12px;min-height:34px;padding:4px 10px;white-space:nowrap}
+.cghead{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin:4px 0 10px}
+.who{display:inline-flex;align-items:center;gap:6px;background:var(--deep);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.kp div{background:#fff;border-radius:14px;padding:9px 10px}
+.kp small{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--pur2);letter-spacing:.03em}
+.kp b{display:block;font-family:Montserrat;font-size:16px;line-height:1.2;margin-top:2px}
+.kp em{display:block;font-style:normal;font-size:11.5px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.hero .av{width:52px;height:52px;border-radius:50%;background:#b9a8ff;color:var(--deep);display:grid;place-items:center;font-family:Montserrat;font-weight:800;font-size:19px;position:relative}
+.hero .av i{position:absolute;right:0;bottom:0;width:14px;height:14px;border-radius:50%;border:2px solid var(--deep);background:var(--ok)}
+.minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.minis span{background:#2c2063;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;color:#ddd3ff}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.qa button{border:0;background:#fff;border-radius:14px;padding:10px 4px;display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:700}
+.qa svg{width:24px;height:24px;color:var(--pur)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:68px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--soft);font-size:13.5px}
+.tl li:first-child{border-top:0}
+.tl b{font-size:12px;color:var(--mute);font-weight:700}
+.tl .warnc{color:var(--sos);font-weight:700}
+.map{width:100%;height:auto;display:block}
+.map .rm{fill:#fff;stroke:#cfc2ff;stroke-width:2}
+.map .rm.on{fill:#e6dcff;stroke:var(--pur);stroke-width:3}
+.map text{font:700 11px Inter,sans-serif;fill:var(--mute)}
+.map .on+text{fill:var(--pur2)}
+.map .pulse{animation:mp 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mp{from{transform:scale(.6);opacity:.8}to{transform:scale(2.4);opacity:0}}
+.bars div{display:grid;grid-template-columns:96px 1fr 70px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bars i{display:block;height:10px;border-radius:99px;background:var(--pur)}
+.bars s{display:block;height:10px;border-radius:99px;background:var(--soft);text-decoration:none}
+.bars em{font-style:normal;text-align:right;color:var(--mute);font-size:12px}
+.vmrec{display:flex;align-items:center;gap:14px}
+.recb{width:72px;height:72px;flex:none;border-radius:50%;border:0;background:var(--sos);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -8px #e0393eaa}
+.recb svg{width:30px;height:30px}
+.recb.on{animation:pulse 1.1s infinite;background:#b52a2f}
+.msg{max-width:86%;margin:8px 0;padding:9px 12px;border-radius:16px 16px 16px 4px;background:var(--soft);font-size:14px}
+.msg.me{margin-left:auto;background:var(--pur);color:#fff;border-radius:16px 16px 4px 16px}
+.msg small{display:block;font-size:11px;opacity:.8;margin-top:3px}
+.msg button{border:0;border-radius:99px;background:#fff3;color:inherit;font-weight:700;font-size:12.5px;padding:5px 10px;margin-top:5px}
+.msg:not(.me) button{background:#fff}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--soft);font-size:14px}
+.sw:first-of-type{border-top:0}
+.sw span em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.tg{flex:none;width:48px;height:28px;border-radius:99px;border:0;background:#cfc6e8;position:relative;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px #0003}
+.tg[aria-checked=true]{background:var(--pur)}.tg[aria-checked=true]::after{left:23px}
+.batt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.batt i{width:60px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden;display:block}
+.batt i b{display:block;height:100%;background:var(--ok)}
+.dvh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dvh strong{font-family:Montserrat;font-size:15px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.acts button{border:0;background:var(--soft);border-radius:12px;min-height:40px;font-size:12.5px;font-weight:700;padding:6px}
+
 .micwrap{text-align:center;margin:6px 0 16px}
 .micbig{width:150px;height:150px;border-radius:50%;border:0;background:var(--deep);color:#fff;display:grid;place-items:center;margin:0 auto;box-shadow:0 16px 30px -10px #1e1340aa}
 .micbig svg{width:64px;height:64px}
@@ -137,6 +240,7 @@ label.big{box-sizing:border-box}
 .toast b{display:block;font-size:13px;text-transform:uppercase;color:#b9a8ff;margin-bottom:2px}
 .sosv{position:absolute;inset:0;z-index:6;background:var(--sos);color:#fff;display:none;flex-direction:column;justify-content:center;padding:28px;text-align:center}
 .sosv.on{display:flex}
+.sosv.ovl{background:var(--deep)}
 .sosv h2{font-size:30px;text-transform:uppercase;margin:6px 0 10px}
 .ring{width:130px;height:130px;margin:0 auto 18px;border-radius:50%;border:8px solid #fff6;display:grid;place-items:center;font-family:Montserrat;font-weight:800;font-size:60px;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
@@ -146,6 +250,7 @@ label.big{box-sizing:border-box}
   <button class="talk" data-act="talk" aria-label="Talk: speak to the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
   <nav class="nav" id="nav" aria-label="Main"></nav>
   <div class="sosv" id="sosv" role="alertdialog" aria-label="SOS"></div>
+  <div class="sosv ovl" id="ovl" role="dialog" aria-label="Message"></div>
 </div>
 
 <script>
@@ -157,20 +262,31 @@ const S={tab:'home',role:'patient',now:11.5,motion:'on',mood:null,sym:{},sg:'idl
         {h:12,label:'12:00 PM',name:'Levodopa + Carbidopa 100/25',meal:'30 min before lunch. Keep protein-rich food for later.',st:'due'},
         {h:16,label:'4:00 PM',name:'Levodopa + Carbidopa 100/25',meal:'With a light snack if you feel queasy',st:'later'},
         {h:20,label:'8:00 PM',name:'Levodopa + Carbidopa 100/25',meal:'1 hour before dinner',st:'later'}],
- alerts:[{t:'8:02 AM',m:'Arindam took his 8 AM dose.'},{t:'Sun',m:'Weekly update sent to Rohan.'}]};
+ alerts:[{t:'8:02 AM',m:'Arindam took his 8 AM dose.'},{t:'Sun',m:'Weekly update sent to Rohan.'}],
+ roomLog:[{h:6.75,r:'bed'},{h:7.25,r:'bath'},{h:7.45,r:'kitchen'},{h:8.2,r:'living'},{h:9.4,r:'balcony'},{h:9.9,r:'living'},{h:10.6,r:'bed'},{h:11.3,r:'living'}],
+ vm:[{me:0,t:'9:12 AM',text:'Asked for tea.'}],rec:'idle',recS:0,draft:null,recMsg:'',
+ wev:[{t:'9:55 AM',m:'Extra movements (dyskinesia) for 20 min, as forecast'},{t:'7:40 AM',m:'Tremor, right hand, 5 shakes a second, 6 min'},{t:'Yesterday 6:10 PM',m:'Freezing at the bedroom door, 40 s'},{t:'Thu 7:05 AM',m:'Fall in the bathroom. Got up by himself',w:1}],
+ dv:{fall:true,tremor:true,buzz:true,blink:true,loc:true,share:true,watch:true,glass:true,wb:78,gb:64,pb:91}};
+const ROOMS={bed:['Bedroom',10,10,130,100],bath:['Bathroom',140,10,70,100],kitchen:['Kitchen',210,10,120,100],living:['Common room',10,110,230,110],balcony:['Balcony',240,110,90,110]};
+const roomName=r=>r==='out'?'Outside home':ROOMS[r][0];
+const curRoom=()=>S.roomLog[S.roomLog.length-1];
+const mins=h=>{const m=Math.max(0,Math.round(h*60));return m<60?m+' min':Math.floor(m/60)+' h '+(m%60?m%60+' min':'')};
+const REP=[['Doses on time','24 of 28'],['Average “off” time','2.6 h a day'],['Worst “off” time','11:30 AM – 12:30 PM'],['Extra movements','1–2 h after doses'],['Falls','1 (Thursday)'],['Freezing episodes','5 this week'],['Mood','Mostly okay · 2 low days'],['Sleep','6 h 10 min a night']];
 const fmt=h=>{let H=Math.floor(h),M=Math.round((h-H)*60);if(M==60){H++;M=0}return ((H+11)%12+1)+':'+String(M).padStart(2,'0')+(H>=12?' PM':' AM')};
 const greet=()=>S.now<12?'Good morning':S.now<17?'Good afternoon':'Good evening';
 
 /* medicine-level model behind the on/off graph */
 const doseAt=()=>S.doses.filter(d=>d.st!=='missed').map(d=>d.at??d.h).sort((a,b)=>a-b);
 const since=h=>{const ds=doseAt().filter(t=>t<=h);return ds.length?h-ds[ds.length-1]:h+4};
-const g=d=>{if(d<=0)return 0;const x=d/1.3;return Math.pow(x*Math.exp(1-x),1.3)};
-const lvl=h=>{const s=doseAt().reduce((a,t)=>a+g(h-t),0);return 0.14+0.03*Math.sin(h*2.2)+0.83*s/Math.pow(1+Math.pow(s,6),1/6)};
+const g=d=>{if(d<=0)return 0;const x=d/1.2;return Math.pow(x*Math.exp(1-x),1.3)};
+const lvl=h=>{const s=doseAt().reduce((a,t)=>a+g(h-t-0.3),0);return 0.11+0.02*Math.sin(h*2.2)+0.83*s/Math.pow(1+Math.pow(s,6),1/6)};
 const nextOff=()=>{for(let h=S.now;h<22;h+=1/12)if(lvl(h)<0.4)return h;return null};
 
 const P=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const ico={home:'<path d="M3 11 12 4l9 7v9H4z"/>',meds:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/>',day:'<path d="M3 17c3-8 5-8 8 0s5 8 10-6"/>',care:'<path d="M12 20s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/>',devices:'<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3"/>',sign:'<path d="M3 17c4-6 6 2 9-3s5 3 9-2M3 21h18"/>',report:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',talk:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/>',group:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 5"/>'};
+const ico={water:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',pain:'<path d="M12 20s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/><path d="M7 11h3l1.5-2 2 4 1.5-2H17"/>',help:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',home:'<path d="M3 11 12 4l9 7v9H4z"/>',meds:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/>',day:'<path d="M3 17c3-8 5-8 8 0s5 8 10-6"/>',care:'<path d="M12 20s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/>',devices:'<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3"/>',sign:'<path d="M3 17c4-6 6 2 9-3s5 3 9-2M3 21h18"/>',report:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',talk:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/>',pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5v2M12 8v5M15 9.5v2"/>',health:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',ov:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',group:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 5"/>'};
+const whoSwitch=()=>`<div class="whohome"><span class="tag">Who is using the app</span><div class="seg"><button data-act="role" data-v="patient" aria-pressed="${S.role==='patient'}">Me</button><button data-act="role" data-v="caregiver" aria-pressed="${S.role==='caregiver'}">My caregiver</button></div></div>`;
 const tabs=[['home','Home'],['meds','Medicines'],['day','My day'],['care','Care'],['devices','Devices']];
+const ctabs=[['home','Overview','ov'],['chealth','Health','health'],['loc','Location','pin'],['msg','Messages','msg'],['cdev','Devices','devices']];
 
 function toast(t,m){const e=$('#toast');e.innerHTML='<b>'+esc(t)+'</b>'+esc(m);e.classList.add('on');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('on'),4200)}
 function alertFam(m){S.alerts.unshift({t:fmt(S.now),m})}
@@ -183,31 +299,149 @@ function offBanner(){
  return `<div class="alert"><div class="tag" style="color:var(--warn)">“Off” prediction</div><p class="q">“Off” expected in about ${m} minutes</p><p style="margin:0">Your 8 AM dose is wearing off. Take your next dose on time and finish what you are doing sitting down.</p><button class="big" data-act="takeNow">Take my 12 PM dose now</button></div>`;
 }
 
+const hfCard=()=>`${S.hf?`<div class="card" style="background:var(--soft)"><div class="tag">Listening${S.engine?' · '+esc(S.engine):''}</div><p class="q" style="font-size:20px">Just say “Hey CareMate…”</p><p class="mute" style="margin:0">For example: “Hey CareMate, call Mitali.”</p><p style="margin:10px 0 0;font-weight:600" id="heardline">${S.lastHeard?'I heard: “'+esc(S.lastHeard)+'”':'Nothing heard yet. Speak normally.'}</p><button class="big ghost" data-act="hf">Stop listening</button></div>`:`<div class="card"><div class="tag">Hands-free</div><p class="q" style="font-size:20px">Talk to me without touching the screen</p><p class="mute" style="margin:0">Turn this on once. Then just say “Hey CareMate…” whenever you need me.</p><button class="big" data-act="hf">Turn on “Hey CareMate”</button>${S.micMsg?`<p style="margin:10px 0 0;color:var(--warn);font-weight:600">${esc(S.micMsg)}</p>`:''}</div>`}`;
+
+/* ---------------- caregiver views ---------------- */
+const stateTxt=()=>({on:'“On” · moving well',wearing:'Wearing off',tremor:'“On” · tremor',freeze:'“Off” · freezing',dysk:'“On” · extra movements',fall:'Fall detected'})[S.motion];
+const vit=()=>({hr:S.motion==='fall'?112:S.motion==='dysk'?88:76,steps:S.motion==='freeze'?1340:1360});
+function cgSnapshot(){const c=curRoom(),taken=S.doses.filter(d=>d.st==='taken').length,nd=S.doses.find(d=>d.st==='due'||d.st==='later'),n=nextOff(),v=vit();
+ return {c,taken,nd,n,v}}
+function mapSVG(){const c=curRoom().r;let g='';
+ for(const k in ROOMS){const [nm,x,y,w,h]=ROOMS[k];g+=`<rect class="rm ${c===k?'on':''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x+8}" y="${y+18}">${nm}</text>`}
+ g+=`<path d="M95 220h40" stroke="#eae0ff" stroke-width="5"/><text x="96" y="214" style="font-size:9px">Door</text>`;
+ if(c!=='out'){const [,x,y,w,h]=ROOMS[c];const cx=x+w/2,cy=y+h/2+8;g+=`<circle class="pulse" cx="${cx}" cy="${cy}" r="10" fill="#6c4fd8"/><circle cx="${cx}" cy="${cy}" r="11" fill="#6c4fd8" stroke="#fff" stroke-width="3"/><text x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:#fff;font-size:10px;font-weight:800">AS</text>`}
+ return `<svg class="map" viewBox="0 0 340 230" role="img" aria-label="Floor plan of the home, Arindam is in the ${esc(roomName(c))}">${g}</svg>`}
+function roomTimes(){const t={};S.roomLog.forEach((e,i)=>{const nx=i<S.roomLog.length-1?S.roomLog[i+1].h:S.now;t[e.r]=(t[e.r]||0)+Math.max(0,nx-e.h)});return t}
+const CG={
+home(){const {c,taken,nd,n,v}=cgSnapshot(),warn=S.motion!=='on'&&S.motion!=='tremor'&&S.motion!=='dysk';
+ const inbox=S.vm.filter(m=>!m.me).length;
+ return `${whoSwitch()}<div class="cghead"><div><p class="h">Arindam today</p><p class="sub" style="margin:0">${greet()}, Mitali · everything in one place</p></div><span class="who">Caregiver</span></div>
+ <div class="card dk"><div class="hero"><div class="av">AS<i style="background:${warn||S.motion==='fall'?'var(--sos)':'var(--ok)'}"></i></div><div><div class="tag">Right now · live from his watch</div><p class="q" style="margin:2px 0 0;color:#fff">${stateTxt()}</p><p class="mute" style="margin:2px 0 0">${c.r==='out'?'Outside home':'In the '+esc(roomName(c.r))} · ${c.h>=S.now?'just moved':'for '+mins(S.now-c.h)}</p></div></div>
+  <div class="minis"><span>Watch ${S.dv.watch?S.dv.wb+'%':'off'}</span><span>Glasses ${S.dv.glass?S.dv.gb+'%':'off'}</span><span>Phone ${S.dv.pb}%</span><span>Synced 1 min ago</span></div></div>
+ ${S.sosx!=null?`<div class="alert" role="alert" style="border-color:var(--sos)"><div class="tag" style="color:var(--sos)">SOS from Arindam</div><p class="q" style="color:var(--sos)">${S.sosx==='sent'?'Arindam needs help now':'Arindam started an SOS countdown'}</p><p style="margin:0;font-size:14px">He is in the ${esc(roomName(curRoom().r))}. Location shared with you and Rohan.</p><button class="big sos" style="min-height:52px;font-size:16px" data-act="cgcall">Call Arindam now</button></div>`:''}
+ ${S.motion==='fall'?`<div class="alert" role="alert"><div class="tag" style="color:var(--sos)">Urgent · watch</div><p class="q" style="color:var(--sos)">Arindam may have fallen in the ${esc(roomName(c.r))}</p><button class="big sos" style="min-height:52px;font-size:16px" data-act="cgcall">Call Arindam now</button><button class="big ghost" data-act="cgok">He is okay · clear alert</button></div>`:warn?`<div class="alert"><div class="tag" style="color:var(--warn)">Watch · now</div><p class="q">He is going “off”</p><p style="margin:0;font-size:14px">${S.motion==='freeze'?'His steps have stopped.':'His movements are slowing.'} Next dose is ${nd?nd.label:'—'}.</p><button class="big" data-act="cgquick" data-v="Arindam, please sit down. I am coming to you.">Send “Sit down, I'm coming”</button></div>`:''}
+ <div class="kp">
+  <div><small>Doses</small><b>${taken} of 4</b><em>${S.doses.some(d=>d.st==='missed')?'1 missed':'none missed'}</em></div>
+  <div><small>Next dose</small><b>${nd?nd.label.replace(':00',''):'Done'}</b><em>${nd?'Levodopa 100/25':'all taken'}</em></div>
+  <div><small>Next “off”</small><b>${n!==null?fmt(n):'None'}</b><em>predicted</em></div>
+  <div><small>Heart rate</small><b>${v.hr} bpm</b><em>${v.hr>100?'high':'normal'}</em></div>
+  <div><small>Steps</small><b>${v.steps.toLocaleString()}</b><em>goal 3,000</em></div>
+  <div><small>Mood</small><b>${esc(S.mood||'—')}</b><em>${S.mood?'checked in':'no check-in yet'}</em></div>
+ </div>
+ <div class="qa">
+  <button data-act="tab" data-v="msg">${P(ico.mic)}Voice msg</button>
+  <button data-act="cgcall">${P(ico.phone)}Call</button>
+  <button data-act="tab" data-v="loc">${P(ico.pin)}Location</button>
+  <button data-act="tab" data-v="chealth">${P(ico.health)}Health</button>
+ </div>
+ <div class="card"><div class="dvh"><div class="tag">On and off today</div><button class="chip" style="min-height:30px;font-size:12px;padding:3px 10px" data-act="tab" data-v="chealth">Details ›</button></div><div class="fig" style="height:140px"><svg id="chart" role="img" aria-label="Graph of on and off periods today"></svg></div></div>
+ <p class="sec">Activity and alerts · today</p>
+ <div class="card"><ul class="tl">${S.alerts.map(a=>`<li><b>${esc(a.t)}</b><span class="${/SOS|Fall|Missed|pain/i.test(a.m)?'warnc':''}">${esc(a.m)}</span></li>`).join('')}</ul></div>
+ ${inbox?`<p class="sec">Requests from Arindam</p><div class="card"><ul class="tl">${S.vm.filter(m=>!m.me).slice(-4).reverse().map(m=>`<li><b>${esc(m.t)}</b><span>${esc(m.text)}</span></li>`).join('')}</ul></div>`:''}
+ <button class="big ghost" data-act="role" data-v="patient">Switch to Arindam's view</button><p class="sample">Sample data from a simulated watch, glasses and home sensors.</p>`},
+
+chealth(){const n=nextOff(),sy=Object.keys(S.sym).filter(k=>S.sym[k]),v=vit();
+ const R={on:['Normal','None'],wearing:['Slow, small','Mild'],tremor:['Normal','5 Hz'],freeze:['Stopped','Legs'],dysk:['Large, jerky','None'],fall:['Impact','—']}[S.motion];
+ return `<p class="h">Health</p><p class="sub">Everything Arindam sees, plus the detail behind it.</p>
+ <div class="kp"><div><small>State</small><b style="font-size:14px">${stateTxt()}</b></div><div><small>Movement</small><b style="font-size:14px">${R[0]}</b></div><div><small>Tremor</small><b style="font-size:14px">${R[1]}</b></div></div>
+ <p class="sec">Medicines · today</p>
+ <div class="card">${S.doses.map((d,i)=>`<div class="dose"><div class="dvh"><div><span class="t">${d.label}</span><span class="st ${d.st}">${{taken:'Taken',due:'Due',later:'Later',missed:'Missed'}[d.st]}</span></div><span class="mute" style="font-size:12px">${d.st==='taken'?'at '+(d.at!=null?fmt(d.at):'8:02 AM')+' · on time':d.st==='missed'?'family alerted':''}</span></div><p style="margin:3px 0 0;font-size:13.5px;font-weight:600">${d.name}</p><p class="mute" style="margin:1px 0 0;font-size:12.5px">${d.meal}</p>${d.st==='due'||d.st==='missed'?`<div class="acts" style="grid-template-columns:1fr 1fr"><button data-act="cgremind" data-i="${i}">🔔 Remind him now</button><button data-act="taken" data-i="${i}">✓ Mark as given</button></div>`:''}</div>`).join('')}
+  <p class="mute" style="margin:10px 0 0;font-size:12.5px">Week: 24 of 28 on time · Stock: 18 days left · Prescribed by Dr. Mehra</p></div>
+ <p class="sec">On and off · today</p>
+ <div class="card"><div class="fig"><svg id="chart" role="img" aria-label="Graph of on and off periods today"></svg></div><p class="mute" style="margin:6px 0 0;font-size:12.5px">Solid: measured by his watch. Dashed: predicted. Shaded: expected “off”.</p><p style="margin:6px 0 0;font-weight:700;font-size:14px">${n!==null?'Next “off” around '+fmt(n)+'. He gets a warning 30 minutes before, and so do you.':'No more “off” periods expected today.'}</p></div>
+ <div class="card"><div class="tag">Movement forecast</div><div class="fc" id="fc" style="margin-top:8px"></div><p class="mute" style="margin:8px 0 0;font-size:12.5px">Extra movements peak 1 to 2 hours after each dose. Plan outings for the good hours.</p></div>
+ <p class="sec">Vitals and sleep</p>
+ <div class="kp"><div><small>Heart rate</small><b>${v.hr}</b><em>bpm · rest 72</em></div><div><small>Steps</small><b>${v.steps.toLocaleString()}</b><em>yesterday 1,200</em></div><div><small>Sleep</small><b>6h 10m</b><em>woke 3 times</em></div></div>
+ <p class="sec">Watch and glasses events</p>
+ <div class="card"><ul class="tl">${S.wev.map(e=>`<li><b>${esc(e.t)}</b><span class="${e.w?'warnc':''}">${esc(e.m)}</span></li>`).join('')}${S.elog.slice(0,4).map(l=>`<li><b>Glasses</b><span>${esc(l)}</span></li>`).join('')}</ul></div>
+ <p class="sec">Diary · symptoms and mood</p>
+ <div class="card"><div class="li"><span>Mood today</span><b>${esc(S.mood||'Not checked in')}</b></div><div class="li"><span>Symptoms today</span><b style="white-space:normal;text-align:right">${sy.length?sy.map(esc).join(', '):'None logged'}</b></div><div class="li"><span>Voice</span><b>Softer than last month</b></div><div class="li"><span>Handwriting</span><b>Shrinking · signature linked ${S.faceLinked?'✓':'—'}</b></div></div>
+ <p class="sec">Weekly report</p>
+ <div class="card">${REP.map(r=>`<div class="li"><span>${r[0]}</span><b style="white-space:normal;text-align:right">${r[1]}</b></div>`).join('')}<button class="big" data-act="copyRep">Copy report for the doctor</button></div>
+ <p class="sample">Sample data.</p>`},
+
+loc(){const c=curRoom(),t=roomTimes(),tot=Object.values(t).reduce((a,b)=>a+b,0)||1,usual={bath:8/60};
+ const long=c.r==='bath'&&S.now-c.h>0.33;
+ return `<p class="h">Location</p><p class="sub">Where Arindam is, room by room. From indoor beacons via his watch · 1 min ago.</p>
+ <div class="card dk"><div class="tag">He is now in</div><p class="q" style="color:#fff;font-size:22px;margin:2px 0">${esc(roomName(c.r))}</p><p class="mute" style="margin:0">${c.h>=S.now?'Just arrived':'Since '+fmt(c.h)+' · '+mins(S.now-c.h)}${c.r==='out'?' · Lake Road park, 350 m from home':' · Home, Flat 4B'}</p></div>
+ ${long?`<div class="alert" role="alert"><div class="tag" style="color:var(--warn)">Longer than usual</div><p class="q">In the bathroom for ${mins(S.now-c.h)}</p><p style="margin:0;font-size:14px">He usually takes about 8 minutes. The bathroom is where his last fall happened.</p><div class="acts" style="grid-template-columns:1fr 1fr"><button data-act="cgcall">Call him</button><button data-act="cgquick" data-v="Arindam, are you okay? Say yes or blink once.">Ask “Are you okay?”</button></div></div>`:''}
+ ${c.r==='out'?`<div class="card"><div class="tag">Outside home · GPS</div><svg class="map" viewBox="0 0 340 150" aria-hidden="true"><rect width="340" height="150" rx="12" fill="#f3eeff"/><path d="M0 95h340M120 0v150M250 0v150" stroke="#fff" stroke-width="12"/><circle cx="60" cy="40" r="26" fill="#d9f0e2"/><text x="40" y="44" style="font-size:10px">Park</text><rect x="262" y="105" width="44" height="34" rx="4" fill="#ddd2ff"/><text x="266" y="126" style="font-size:10px">Home</text><circle class="pulse" cx="86" cy="64" r="9" fill="#6c4fd8"/><circle cx="86" cy="64" r="10" fill="#6c4fd8" stroke="#fff" stroke-width="3"/><path d="M96 70Q180 110 270 118" stroke="#6c4fd8" stroke-width="2" stroke-dasharray="4 4" fill="none"/></svg><p class="mute" style="margin:8px 0 0">Inside his 1 km safe zone. You'll be alerted if he leaves it.</p></div>`:`<div class="card" style="padding:10px">${mapSVG()}</div>`}
+ <div class="card"><div class="tag">Demo: move Arindam</div><div class="chips" style="margin-top:8px">${[...Object.keys(ROOMS),'out'].map(k=>`<button class="chip" data-act="room" data-v="${k}" aria-pressed="${c.r===k}">${esc(roomName(k))}</button>`).join('')}<button class="chip" data-act="room" data-v="longbath">Long bathroom visit</button></div></div>
+ <p class="sec">Time in each room · today</p>
+ <div class="card bars">${Object.entries(t).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${esc(roomName(k))}</span><s><i style="width:${Math.max(4,v/tot*100).toFixed(0)}%"></i></s><em>${mins(v)}</em></div>`).join('')}</div>
+ <p class="sec">Movement timeline</p>
+ <div class="card"><ul class="tl">${S.roomLog.slice().reverse().map(e=>`<li><b>${fmt(e.h)}</b><span>${e.r==='out'?'Left home':'Moved to the '+esc(roomName(e.r))}</span></li>`).join('')}<li><b>Last night</b><span>Got up twice (2:10 AM, 4:40 AM) · bathroom</span></li></ul></div>
+ <div class="card"><div class="sw"><span>Share location with Rohan<em>He sees the room and city</em></span><button class="tg" role="switch" aria-checked="${S.dv.share}" data-act="dv" data-v="share" aria-label="Share location with Rohan"></button></div></div>
+ <p class="sample">Simulated: real rooms come from small beacons in each room, read by his watch.</p>`},
+
+msg(){const r=S.rec,ms=S.vm.slice(-14);
+ return `<p class="h">Messages</p><p class="sub">Send Arindam an instant voice message. It plays out loud on his phone and buzzes his watch.</p>
+ <div class="card"><div class="tag">Record a voice message</div>
+  <div class="vmrec" style="margin-top:10px"><button class="recb ${r==='on'?'on':''}" data-act="vmrec" aria-label="${r==='on'?'Stop recording':'Start recording'}">${r==='on'?'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>':P(ico.mic)}</button>
+  <div><p style="margin:0;font-weight:700" id="rect">${r==='on'?'Recording… 0:'+String(S.recS).padStart(2,'0'):r==='prev'?'Ready to send · 0:'+String(S.draft.dur).padStart(2,'0'):'Tap to record, tap again to stop'}</p><p class="mute" style="margin:2px 0 0;font-size:12.5px">${esc(S.recMsg||'Up to 60 seconds. Your own voice is the most calming.')}</p></div></div>
+  ${r==='prev'?`<div class="acts"><button data-act="vmplay" data-v="draft">▶ Listen</button><button data-act="vmdel">Discard</button><button data-act="vmsend" style="background:var(--pur);color:#fff">Send</button></div>`:''}</div>
+ <div class="card"><div class="tag">Quick voice messages</div><p class="mute" style="margin:4px 0 8px;font-size:12.5px">Read to him in a calm voice.</p><div class="chips">${['Lunch is ready','I am on my way home','Time for your medicine','Please drink some water','Sit down and rest, I am coming','Love you, rest well'].map(q=>`<button class="chip" data-act="cgquick" data-v="${q}">${q}</button>`).join('')}</div>
+  <form id="cgf" style="margin-top:10px;display:flex;gap:8px"><input class="t" id="cgin" autocomplete="off" placeholder="Type a message to be spoken…"><button class="big" style="width:auto;margin:0;padding:0 16px">Send</button></form></div>
+ <p class="sec">Conversation with Arindam</p>
+ <div class="card">${ms.length?ms.map((m,i)=>`<div class="msg ${m.me?'me':''}">${m.me?(m.kind==='audio'?'🎙 Voice message · 0:'+String(m.dur).padStart(2,'0'):'🔊 “'+esc(m.text)+'”'):esc(m.text)}${m.me?`<br><button data-act="vmplay" data-v="${S.vm.indexOf(m)}">▶ Play</button>`:''}<small>${m.me?'You':'Arindam'} · ${esc(m.t)}${m.me?(m.heard?' · Heard ✓':' · Delivered'):''}</small></div>`).join(''):'<p class="mute" style="margin:0">No messages yet.</p>'}</div>
+ <p class="sample">Voice recording needs microphone access. Where it is blocked, quick and typed messages still work.</p>`},
+
+cdev(){const d=S.dv,sw=(k,l,e)=>`<div class="sw"><span>${l}<em>${e}</em></span><button class="tg" role="switch" aria-checked="${d[k]}" data-act="dv" data-v="${k}" aria-label="${l}"></button></div>`;
+ const bt=(p)=>`<span class="batt"><i><b style="width:${p}%;background:${p<25?'var(--sos)':'var(--ok)'}"></b></i>${p}%</span>`;
+ return `<p class="h">Devices</p><p class="sub">Manage what Arindam is wearing and using right now.</p>
+ <div class="card"><div class="dvh"><strong>Motion-sensor watch</strong><span class="st ${d.watch?'taken':'missed'}" style="margin:0">${d.watch?'Connected':'Off'}</span></div>
+  <div class="dvh" style="margin-top:6px"><span class="mute" style="font-size:12.5px">${d.watch?'On his left wrist · synced 1 min ago':'Not sending data'}</span>${bt(d.wb)}</div>
+  ${sw('fall','Fall detection','Starts SOS and alerts you')}${sw('tremor','Tremor and “off” tracking','Every 2 minutes')}${sw('buzz','Medicine buzz','Vibrates at each dose time')}
+  <div class="acts"><button data-act="dvact" data-v="findw">Find watch</button><button data-act="dvact" data-v="sync">Sync now</button><button data-act="dvact" data-v="watch">${d.watch?'Turn off':'Reconnect'}</button></div></div>
+ <div class="card"><div class="dvh"><strong>Eye-tracking glasses</strong><span class="st ${d.glass?'taken':'missed'}" style="margin:0">${d.glass?'Connected':'Off'}</span></div>
+  <div class="dvh" style="margin-top:6px"><span class="mute" style="font-size:12.5px">${d.glass?'Worn · 3 signal blinks today':'Not worn'}</span>${bt(d.gb)}</div>
+  ${sw('blink','Blink SOS','3 long blinks call for help')}
+  <div class="acts"><button data-act="dvact" data-v="calib">Recalibrate</button><button data-act="dvact" data-v="sync">Sync now</button><button data-act="dvact" data-v="glass">${d.glass?'Turn off':'Reconnect'}</button></div></div>
+ <div class="card"><div class="dvh"><strong>Arindam's phone</strong><span class="st taken" style="margin:0">Online</span></div>
+  <div class="dvh" style="margin-top:6px"><span class="mute" style="font-size:12.5px">CareMate open · Hey CareMate ${S.hf?'on':'off'}</span>${bt(d.pb)}</div>
+  ${sw('loc','Room tracking','Indoor beacons and GPS outside')}
+  <div class="acts"><button data-act="dvact" data-v="ring">Ring phone</button><button data-act="dvact" data-v="loud">Volume up</button><button data-act="dvact" data-v="lock">Large text</button></div></div>
+ <div class="card"><div class="dvh"><strong>Home beacons</strong><span class="st taken" style="margin:0">5 of 5 online</span></div><p class="mute" style="margin:6px 0 0;font-size:12.5px">Bedroom · Bathroom · Kitchen · Common room · Balcony</p></div>
+ <button class="big ghost" data-act="tab" data-v="devices">Open the sensor simulator</button>
+ <button class="big ghost" data-act="role" data-v="patient">Switch to Arindam's view</button>
+ <p class="sample">Simulated devices.</p>`}
+};
+
+/* voice messages */
+let mr=null,mrChunks=[],mrT=null;
+function vmRec(){
+ if(S.rec==='on'){try{mr.stop()}catch(_){}return}
+ S.recMsg='';
+ let pr;try{pr=navigator.mediaDevices.getUserMedia({audio:true})}catch(e){pr=Promise.reject(e)}
+ pr.then(st=>{try{mr=new MediaRecorder(st)}catch(e){st.getTracks().forEach(t=>t.stop());throw e}mrChunks=[];
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)mrChunks.push(e.data)};
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(mrT);const b=new Blob(mrChunks,{type:mr.mimeType||'audio/webm'});S.draft={url:URL.createObjectURL(b),blob:b,dur:Math.max(1,S.recS)};S.rec='prev';render()};
+  mr.start();S.rec='on';S.recS=0;render();
+  mrT=setInterval(()=>{S.recS++;const e=$('#rect');if(e)e.textContent='Recording… 0:'+String(S.recS).padStart(2,'0');if(S.recS>=60)try{mr.stop()}catch(_){}},1000)})
+ .catch(()=>{S.rec='idle';S.recMsg='This viewer blocks the microphone. Use a quick or typed message below; it is read to him out loud.';render()})}
+function vmDeliver(m){S.vm.push(m);alertFam('Mitali sent a voice message.');render();toast('Sent to Arindam',EMB?'It just popped up on his phone. His watch buzzed.':'Playing out loud on his phone. His watch buzzed.');
+ if(!EMB)setTimeout(()=>{m.heard=true;if(S.tab==='msg')render()},3500)}
+function vmPlay(m){if(!m)return;if(m.url){try{new Audio(m.url).play().catch(()=>toast('Couldn\'t play','Audio is blocked here.'))}catch(_){}}else speak(m.text)}
+function inboxShow(){const m=S.vm.find(x=>x.me&&!x.opened);if(!m)return;
+ ovl(`<div class="ring" style="animation:none;font-size:46px">▶</div><h2>Message from Mitali</h2><p style="font-size:21px;margin:0 0 20px">${m.kind==='audio'?'A voice message for you.':'“'+esc(m.text)+'”'}</p><button class="big white" data-act="inplay">▶ Play message</button><button class="big" style="background:#0003" data-act="inok">Reply “I am okay”</button><button class="big" style="background:transparent;border:2px solid #fff6" data-act="ovlok">Close</button>`)}
+
 const V={
 home(){
  const nd=S.doses.find(d=>d.st==='due'||d.st==='later');const taken=S.doses.filter(d=>d.st==='taken').length;
- if(S.role==='caregiver')return `<p class="h">Arindam today</p><p class="sub">Caregiver view</p>
-  <div class="card dk"><div class="tag">Right now</div><p class="q">${S.motion==='on'?'Arindam is “on” and moving well':S.motion==='fall'?'Fall detected':'Arindam is in an “off” period'}</p><p class="mute" style="margin:0">From his watch, 2 min ago</p></div>
-  <div class="card"><div class="tag">Medicines</div><p class="q">${taken} of 4 taken today</p><p class="mute" style="margin:0">Next: ${nd?nd.label:'none left today'}</p></div>
-  <div class="card"><div class="tag">Next “off”</div><p class="q">${nextOff()!==null?'Around '+fmt(nextOff()):'None expected'}</p></div>
-  <p class="sec">Alerts</p><div class="card">${S.alerts.map(a=>`<div class="li"><span>${esc(a.m)}</span><b>${esc(a.t)}</b></div>`).join('')}</div>
-  <button class="big ghost" data-act="role" data-v="patient">Back to patient view</button><p class="sample">Sample data.</p>`;
- return `<p class="h">${greet()}, ${esc((S.name||'Arindam').split(' ')[0])}</p><p class="sub">${fmt(S.now)} · ${taken} of 4 doses taken</p>
- ${offBanner()}
- ${S.hf?`<div class="card" style="background:var(--soft)"><div class="tag">Listening${S.engine?' · '+esc(S.engine):''}</div><p class="q" style="font-size:20px">Just say “Hey CareMate…”</p><p class="mute" style="margin:0">For example: “Hey CareMate, call Mitali.”</p><p style="margin:10px 0 0;font-weight:600" id="heardline">${S.lastHeard?'I heard: “'+esc(S.lastHeard)+'”':'Nothing heard yet. Speak normally.'}</p><button class="big ghost" data-act="hf">Stop listening</button></div>`:`<div class="card"><div class="tag">Hands-free</div><p class="q" style="font-size:20px">Talk to me without touching the screen</p><p class="mute" style="margin:0">Turn this on once. Then just say “Hey CareMate…” whenever you need me.</p><button class="big" data-act="hf">Turn on “Hey CareMate”</button>${S.micMsg?`<p style="margin:10px 0 0;color:var(--warn);font-weight:600">${esc(S.micMsg)}</p>`:''}</div>`}
- <div class="card dk"><div class="tag">Next dose</div>${nd?`<p class="q">${nd.label}</p><p style="margin:0 0 2px;font-weight:600">${nd.name}</p><p class="mute" style="margin:0">${nd.meal}</p><button class="big white" data-act="taken" data-i="${S.doses.indexOf(nd)}">✓  Taken</button>`:'<p class="q">All doses taken today</p>'}</div>
- <div class="tiles">
-  <button class="tile" data-act="tab" data-v="voice">${P(ico.talk)}<b>Talk to me</b></button>
-  <button class="tile" data-act="tab" data-v="sign">${P(ico.sign)}<b>Sign a document</b></button>
-  <button class="tile" data-act="tab" data-v="day">${P(ico.day)}<b>My day forecast</b></button>
-  <button class="tile" data-act="tab" data-v="report">${P(ico.report)}<b>Doctor report</b></button>
- </div>
- <div class="card"><div class="tag">How are you feeling?</div><div class="chips three" style="margin-top:12px">${['Good','Okay','Low'].map(m=>`<button class="chip" data-act="mood" data-v="${m}" aria-pressed="${S.mood===m}">${m}</button>`).join('')}</div>${S.mood==='Low'?'<p style="margin:12px 0 0">Thank you for telling me. Would you like to talk, or share it with your group?</p><button class="big ghost" data-act="tab" data-v="care">Talk or share</button>':''}</div>
- <button class="big sos" data-act="sos">SOS · Get help</button>
- <p class="sample" style="text-align:center">You can also call for help with a long blink, your voice or a hand gesture.</p>`;
+ if(S.role==='caregiver')return CG.home();
+ const nd2=S.doses.find(d=>d.st==='due');
+ return `${whoSwitch()}<div class="hhead"><p class="h" style="margin:0">${greet()}, ${esc((S.name||'Arindam').split(' ')[0])}</p><span class="pill2">${nd2?'Next dose '+nd2.label:taken+' of 4 doses'}</span></div>
+ <div class="qgrid">
+  <button class="qb" style="background:#6c4fd8" data-act="req" data-v="water">${P(ico.water)}<b>Water</b></button>
+  <button class="qb" style="background:#4b33b0" data-act="req" data-v="food">${P(ico.food)}<b>Food</b></button>
+  <button class="qb" style="background:#2c2063" data-act="req" data-v="pain">${P(ico.pain)}<b>Pain</b></button>
+  <button class="qb" style="background:#1e1340" data-act="req" data-v="help">${P(ico.help)}<b>Assistance</b></button>
+  <button class="qb sosq" data-act="sos">${P(ico.phone)}<b>Urgent Help / SOS</b></button>
+ </div>`;
 },
 meds(){
  return `<p class="h">Medicines</p><p class="sub">Right pill. Right time. Right meal.</p>
+ ${offBanner()}
  <div class="card">${S.doses.map((d,i)=>`<div class="dose"><div><span class="t">${d.label}</span><span class="st ${d.st}">${{taken:'Taken',due:'Next',later:'Later',missed:'Missed'}[d.st]}</span></div><p style="margin:6px 0 0;font-weight:600">${d.name}</p><p class="mute" style="margin:2px 0 0">${d.meal}</p>${d.st==='due'?`<button class="big" data-act="taken" data-i="${i}">✓  Taken</button>`:''}</div>`).join('')}</div>
  <div class="card"><div class="tag">Reminders</div><p style="margin:8px 0 0">Spoken out loud, a buzz on your watch, and on this screen. If a dose isn't marked taken within 30 minutes, your family gets an alert.</p>${S.doses.some(d=>d.st==='due')?'<button class="big ghost" data-act="miss">Demo: miss the 12 PM dose</button>':''}</div>
  <p class="sample">Sample prescription.</p>`;
@@ -215,6 +449,7 @@ meds(){
 day(){
  const n=nextOff();
  return `<p class="h">My day</p><p class="sub">Know your “off” before it arrives.</p>
+ ${offBanner()}
  <div class="card"><div class="tag">On and off today</div><div class="fig"><svg id="chart" role="img" aria-label="Graph of on and off periods today"></svg></div><p class="mute" style="margin:6px 0 0;font-size:16px">Solid line: measured by your watch. Dashed: predicted. Shaded: expected “off”.</p>${n!==null?`<p style="margin:10px 0 0;font-weight:700">Next “off”: around ${fmt(n)}. I'll warn you 30 minutes before.</p>`:'<p style="margin:10px 0 0;font-weight:700">No more “off” periods expected today.</p>'}</div>
  <p class="sec">Movement forecast</p>
  <div class="card"><p class="q" style="font-size:20px">Plan your day like a weather forecast.</p><div class="fc" id="fc"></div><div class="chips" style="margin-top:12px;gap:6px"><span class="st taken" style="margin:0">Good</span><span class="st later" style="margin:0">Risky: extra movements</span><span class="st due" style="margin:0">Likely “off”</span></div><p class="mute" style="margin:12px 0 0;font-size:16px">Extra movements tend to peak 1 to 2 hours after each dose. Plan outings for the good hours, or ask someone to come along.</p></div>`;
@@ -242,7 +477,7 @@ sign(){
  else if(S.sg==='sign')body=cam('Signing: '+esc(S.docName),'Show your face to sign. I will match it to the face you linked.');
  else if(S.sg==='done')body=`<div class="card dk"><div class="tag">Verified e-signature</div><div style="display:flex;gap:12px;align-items:center;margin:10px 0"><img src="${S.faceLinked}" alt="Linked face" style="width:56px;height:56px;border-radius:50%;object-fit:cover"><span style="font-size:22px">↔</span><img src="${S.shot}" alt="Face now" style="width:56px;height:56px;border-radius:50%;object-fit:cover"><strong>Face match</strong></div><div class="sigout">${S.sigImg?`<img src="${S.sigImg}" alt="Your signature">`:`<span class="sig">${esc(S.name)}</span>`}</div><p style="margin:6px 0 0;font-weight:700">${esc(S.name)}</p><p class="mute" style="margin:8px 0 0;font-size:15px">${esc(S.docName)} · signed ${fmt(S.now)} · ref AS-7Q4K-2291<br>ID-verified e-signatures are legally valid in many countries, including India under the IT Act, 2000.</p></div><button class="big ghost" data-act="signagain">Sign another document</button>`;
  else body=linked?`<div class="card" style="background:var(--soft)"><div class="tag">New document</div><label class="tag" for="doc" style="display:block;margin-top:10px">What are you signing?</label><input class="t" id="doc" autocomplete="off" value="${esc(S.docName)}" placeholder="e.g. Bank cheque, rent agreement" style="margin-top:6px"><div style="display:flex;gap:12px;align-items:center;margin-top:12px"><div class="sigout" style="flex:1;margin:0">${S.sigImg?`<img src="${S.sigImg}" alt="Your signature">`:`<span class="sig">${esc(S.name)}</span>`}</div></div><p class="mute" style="margin:6px 0 0;font-size:15px">Signing as ${esc(S.name)}</p><button class="big" data-act="startsign">Show my face to sign</button></div>`:'<button class="big" data-act="startlink">Link my face and ID</button>';
- return `<button class="chip" data-act="tab" data-v="home" style="margin-top:6px">‹ Back</button><p class="h">Sign a document</p><p class="sub">Your signature gets a twin.</p>
+ return `<button class="chip" data-act="tab" data-v="care" style="margin-top:6px">‹ Back</button><p class="h">Sign a document</p><p class="sub">Your signature gets a twin.</p>
  <div class="card">${st(0,'Link','Sign once. Your signature is sealed to your face and verified with your government ID.',linked)}${st(1,'Show','Need a signature? Just show your face.',S.sg==='done')}${st(2,'Translate','The app turns it into a verified e-signature, anywhere.',S.sg==='done')}</div>
  ${body}
  ${linked&&S.sg==='idle'?'<button class="big ghost" data-act="unlink">Remove my linked face</button>':''}
@@ -251,14 +486,21 @@ sign(){
 },
 report(){
  const sy=Object.keys(S.sym).filter(k=>S.sym[k]);
- return `<button class="chip" data-act="tab" data-v="home" style="margin-top:6px">‹ Back</button><p class="h">Doctor report</p><p class="sub">Your whole week, in one report.</p>
- <div class="card">${[['Doses on time','24 of 28'],['Average “off” time','2.6 h a day'],['Worst “off” time','11:30 AM – 12:30 PM'],['Extra movements','1–2 h after doses'],['Falls','1 (Thursday)'],['Mood','Mostly okay · 2 low days'],['Symptoms today',sy.length?sy.map(esc).join(', '):'None logged']].map(r=>`<div class="li"><span>${r[0]}</span><b style="white-space:normal;text-align:right">${r[1]}</b></div>`).join('')}
+ return `<button class="chip" data-act="tab" data-v="care" style="margin-top:6px">‹ Back</button><p class="h">Doctor report</p><p class="sub">Your whole week, in one report.</p>
+ <div class="card">${[...REP,['Symptoms today',sy.length?sy.map(esc).join(', '):'None logged']].map(r=>`<div class="li"><span>${r[0]}</span><b style="white-space:normal;text-align:right">${r[1]}</b></div>`).join('')}
  <button class="big" data-act="copyRep">Copy report for my doctor</button></div>
  <p class="sample">Sample week. You own this report: no one else needs to explain your symptoms.</p>`;
 },
 care(){
  const sy=['Constipation','Bladder urgency','Dizzy on standing','Stiffness','Poor sleep'];
  return `<p class="h">Care</p><p class="sub">Less dependence on others. More of yourself.</p>
+ <div class="tiles">
+  <button class="tile" data-act="tab" data-v="voice">${P(ico.talk)}<b>Talk to me</b></button>
+  <button class="tile" data-act="tab" data-v="sign">${P(ico.sign)}<b>Sign a document</b></button>
+  <button class="tile" data-act="tab" data-v="day">${P(ico.day)}<b>My day forecast</b></button>
+  <button class="tile" data-act="tab" data-v="report">${P(ico.report)}<b>Doctor report</b></button>
+ </div>
+ ${hfCard()}
  <p class="sec">My body today</p>
  <div class="card"><p style="margin:0 0 12px">Anything bothering you? It goes into your doctor report.</p><div class="chips">${sy.map(s=>`<button class="chip" data-act="sym" data-v="${s}" aria-pressed="${!!S.sym[s]}">${s}</button>`).join('')}</div></div>
  <p class="sec">My mood today</p>
@@ -269,18 +511,16 @@ care(){
  <p class="sec">My family</p>
  <div class="card"><div class="li"><div><strong>Mitali</strong><br><span class="mute" style="font-size:16px">At home · dose and fall alerts</span></div><span class="st taken">Linked</span></div><div class="li"><div><strong>Rohan</strong><br><span class="mute" style="font-size:16px">Abroad · weekly update and SOS</span></div><span class="st taken">Linked</span></div>
  <div class="tag" style="margin-top:14px">Sent to family</div>${S.alerts.slice(0,4).map(a=>`<p style="margin:8px 0 0;font-size:16px"><strong>${esc(a.t)}</strong> · ${esc(a.m)}</p>`).join('')}</div>
- <p class="sec">Who is using the app</p>
- <div class="card"><div class="seg"><button data-act="role" data-v="patient" aria-pressed="${S.role==='patient'}">Me</button><button data-act="role" data-v="caregiver" aria-pressed="${S.role==='caregiver'}">My caregiver</button></div><p class="mute" style="margin:12px 0 0;font-size:16px">In later stages the caregiver becomes the main user for tracking.</p></div>
  <button class="big ghost" data-act="tab" data-v="report">Open doctor report</button>
  <p class="sample">Sample family and group details.</p>`;
 },
 voice(){
  const ms=S.speaking?'Speaking…':S.hf?(S.partial?'“'+S.partial+'”':'I am listening. Just talk to me.'):(S.micMsg||'Tap the microphone to start listening');
- return `<button class="chip" data-act="tab" data-v="home" style="margin-top:6px">‹ Back</button><p class="h">Talk to me</p><p class="sub">Speak softly. Be heard clearly.</p>
+ return `<button class="chip" data-act="tab" data-v="care" style="margin-top:6px">‹ Back</button><p class="h">Talk to me</p><p class="sub">Speak softly. Be heard clearly.</p>
  <div class="micwrap"><button class="micbig ${S.hf?'on':''}" data-act="hf" aria-label="Tap and speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><p class="mstat" id="mstat" role="status">${esc(ms)}</p>${S.hf?'<p class="mute" style="margin:4px 0 0;font-size:15px">Tap the microphone to stop listening.</p>':''}</div>
  <div class="card">${S.voice.length?S.voice.map(v=>`<div class="bubble ${v.me?'me':''}">${v.think?'<em>Thinking…</em>':esc(v.t)}</div>`).join(''):'<div class="bubble">Hello Arindam. I learn your voice, even when it is soft or unclear, and I always check before I do anything. What can I do for you?</div>'}
  ${S.conf?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="big" data-act="vyes">Yes</button><button class="big ghost" data-act="vno">No</button></div>':''}</div>
- <div class="tag" style="margin:4px 0 8px">Or tap something to say</div>
+ ${S.hf?'':'<p class="mute" style="text-align:center;margin:-6px 0 12px;font-size:16px">Tap the microphone once, then just say “Hey CareMate…” any time.</p>'}<div class="tag" style="margin:4px 0 8px">Or tap something to say</div>
  <div class="chips">${['pi… wa…','ca… Mi…','lie… dow…','wha… ti…','I feel low','Help me'].map(p=>`<button class="chip" data-act="say" data-v="${p}">“${p}”</button>`).join('')}</div>
  <form id="vf" style="margin-top:14px"><label for="vin" class="tag">Or type it</label><input class="t" id="vin" autocomplete="off" placeholder="e.g. pi… wa…" style="margin-top:6px"></form>
  <div class="card" style="margin-top:14px"><div class="tag">Spoken replies</div><div class="seg" style="margin-top:10px"><button data-act="sound" data-v="1" aria-pressed="${S.sound}">On</button><button data-act="sound" data-v="0" aria-pressed="${!S.sound}">Off</button></div></div>`;
@@ -415,15 +655,37 @@ function bindPad(){const c=$('#pad');if(!c)return;const r=c.getBoundingClientRec
  c._ink=!!S.sigImg;c.onpointerdown=e=>{dn=true;c._ink=true;[lx,ly]=pt(e);try{c.setPointerCapture(e.pointerId)}catch(_){}g.beginPath();g.arc(lx,ly,1.4,0,7);g.fillStyle='#1e1340';g.fill()};
  c.onpointermove=e=>{if(!dn)return;const[x,y]=pt(e);g.beginPath();g.moveTo(lx,ly);g.quadraticCurveTo(lx,ly,(lx+x)/2,(ly+y)/2);g.lineTo(x,y);g.stroke();lx=x;ly=y};
  c.onpointerup=c.onpointercancel=()=>{if(!dn)return;dn=false;S.sigImg=c.toDataURL('image/png')}}
+
+/* live link between two copies of the app (test page) */
+const EMB=window.parent!==window;let lastSent='';
+const snapKey=o=>JSON.stringify(o,(k,v)=>v instanceof Blob?'blob':v);
+function snapState(){const o={doses:S.doses,alerts:S.alerts,vm:S.vm.map(m=>{const c={...m};delete c.url;return c}),roomLog:S.roomLog,motion:S.motion,mood:S.mood,sym:S.sym,wev:S.wev,dv:S.dv,elog:S.elog,faceLinked:S.faceLinked};if(S.role!=='caregiver')o.sosx=S.sos;return o}
+function sync(){if(!EMB||S._ap)return;const o=snapState(),k=snapKey(o);if(k===lastSent)return;lastSent=k;try{parent.postMessage({cm:1,role:S.role,state:o},'*')}catch(_){}}
+window.addEventListener('message',e=>{const d=e.data;if(!d||!d.cm)return;
+ if(d.cmd==='motion'){setMotion(d.v);return}
+ if(!d.state)return;const st=d.state,pv=S.vm.length,pm=S.motion,ps=S.sosx;
+ if('sosx' in st){if(S.role==='caregiver')S.sosx=st.sosx;delete st.sosx}
+ st.vm=st.vm.map(m=>{if(m.blob)m.url=URL.createObjectURL(m.blob);return m});
+ Object.assign(S,st);
+ const nw=S.vm.slice(pv);
+ if(S.role!=='caregiver'&&nw.some(m=>m.me))setTimeout(inboxShow,300);
+ if(S.role==='caregiver'){const r=nw.filter(m=>!m.me).pop();if(r)toast('From Arindam',r.text);
+  if(S.motion!==pm){if(S.motion==='fall')toast('Urgent','Arindam may have fallen.');else if(S.motion==='wearing'||S.motion==='freeze')offAlert()}
+  if(S.sosx!==ps&&S.sosx!=null)toast('SOS',S.sosx==='sent'?'Arindam needs help. His location is shared.':'Arindam started an SOS countdown.')}
+ S._ap=true;render();S._ap=false;lastSent=snapKey(snapState())});
+Object.assign(V,{chealth:CG.chealth,loc:CG.loc,msg:CG.msg,cdev:CG.cdev});
 function render(){
- const navTab=['sign','report','voice'].includes(S.tab)?(S.tab==='voice'?'':'home'):S.tab;
- $('#nav').innerHTML=tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" ${navTab===k?'aria-current="page"':''}>${P(ico[k])}${l}</button>`).join('');
+ const cg=S.role==='caregiver';$('#app').classList.toggle('cg',cg);$('#devdot').dataset.v=cg?'cdev':'devices';
+ const navTab=cg?(S.tab==='devices'?'cdev':S.tab):(['sign','report','voice'].includes(S.tab)?'care':S.tab);
+ $('#nav').innerHTML=(cg?ctabs:tabs).map(([k,l,ic])=>`<button data-act="tab" data-v="${k}" ${navTab===k?'aria-current="page"':''}>${P(ico[ic||k])}${l}</button>`).join('');
  const v=$('#view'),same=v.dataset.t===S.tab,y=v.scrollTop;v.innerHTML=V[S.tab]();v.dataset.t=S.tab;v.scrollTop=same?y:0;
- $('.talk').style.display=S.tab==='voice'?'none':'';
- if(S.tab==='day'){drawChart();drawFc()}
+ const fit=S.tab==='home'&&S.role!=='caregiver';v.classList.toggle('fit',fit);$('.talk').style.display=(S.tab==='voice'||fit||cg)?'none':'';
+ if(S.tab==='day'||S.tab==='chealth'||(cg&&S.tab==='home')){drawChart();drawFc()}
  if($('#hft'))stat();
  if(S.tab==='devices')bindHold();
  if(S.tab==='sign')bindPad();
+ const cf=$('#cgf');if(cf)cf.onsubmit=e=>{e.preventDefault();const x=$('#cgin').value.trim();if(x)vmDeliver({me:1,kind:'tts',text:x,t:fmt(S.now)})};
+ setTimeout(sync,0);
  const f=$('#vf');if(f)f.onsubmit=e=>{e.preventDefault();const x=$('#vin').value.trim();if(x)say(x)};
 }
 
@@ -443,29 +705,57 @@ function drawChart(){
 function drawFc(){const el=$('#fc');if(!el)return;let h='';for(let t=8;t<=21;t++){if(t<Math.floor(S.now)&&t<11)continue;const m=t+0.5,d=since(m),c=lvl(m)<0.4?'o':(d>=1&&d<=2?'r':'g');h+=`<div class="${c}"><span>${t>12?t-12:t}${t>=12?' pm':' am'}</span>${c==='o'?'Off':c==='r'?'Risky':'Good'}</div>`}el.innerHTML=h}
 
 /* SOS */
-function sosStart(src){if(S.sos!==null)return;S.sos=10;$('#sosv').classList.add('on');elog('SOS started: '+src);sosDraw();speak('Calling for help in 10 seconds. One long blink, or tap cancel, to stop.');S.sosT=setInterval(()=>{S.sos--;if(S.sos<=0)sosSend();else sosDraw()},1000)}
+function sosStart(src){if(S.sos!==null)return;S.sos=10;setTimeout(sync,0);$('#sosv').classList.add('on');elog('SOS started: '+src);sosDraw();speak('Calling for help in 10 seconds. One long blink, or tap cancel, to stop.');S.sosT=setInterval(()=>{S.sos--;if(S.sos<=0)sosSend();else sosDraw()},1000)}
 function sosDraw(){$('#sosv').innerHTML=`<div class="ring">${S.sos}</div><h2>Calling for help in ${S.sos} s</h2><p style="font-size:20px;margin:0 0 20px">One long blink, or tap Cancel, to stop.</p><button class="big white" data-act="sosCancel">Cancel</button><button class="big" style="background:#0003" data-act="sosNow">Get help now</button>`}
-function sosSend(){clearInterval(S.sosT);S.sos='sent';alertFam('SOS: Mitali and Rohan called. Location shared.');elog('SOS sent: family called with location');$('#sosv').innerHTML=`<h2>Help is on the way</h2><p style="font-size:20px;margin:0 0 8px">Calling Mitali now. Rohan has your location.</p><p style="margin:0 0 20px;font-size:18px;opacity:.92">If no one answers in 60 seconds, the app calls your local emergency number.</p><button class="big white" data-act="sosDone">I am okay now</button>`}
+function sosSend(){clearInterval(S.sosT);S.sos='sent';setTimeout(sync,0);alertFam('SOS: Mitali and Rohan called. Location shared.');elog('SOS sent: family called with location');$('#sosv').innerHTML=`<h2>Help is on the way</h2><p style="font-size:20px;margin:0 0 8px">Calling Mitali now. Rohan has your location.</p><p style="margin:0 0 20px;font-size:18px;opacity:.92">If no one answers in 60 seconds, the app calls your local emergency number.</p><button class="big white" data-act="sosDone">I am okay now</button>`}
 function sosEnd(m){clearInterval(S.sosT);S.sos=null;$('#sosv').classList.remove('on');if(m)toast('SOS',m);render()}
 
+const REQ={water:['Water','Mitali has been told you would like some water.','Arindam asked for water.'],food:['Food','Mitali has been told you would like something to eat.','Arindam asked for food.'],pain:['Pain','Mitali has been told you are in pain. It is also added to your doctor report.','Arindam reported pain.'],help:['Assistance','Mitali has been told you need a hand. She is coming.','Arindam asked for assistance.']};
+function ovl(html){const o=$('#ovl');o.innerHTML=html;o.classList.add('on')}
+function ovlClose(){$('#ovl').classList.remove('on')}
+function request(k){const r=REQ[k];if(!r)return;alertFam(r[2]);S.vm.push({me:0,t:fmt(S.now),text:r[2].replace('Arindam ','').replace(/^./,c=>c.toUpperCase())});if(k==='pain')S.sym['Pain']=true;
+ ovl(`<div class="ring" style="animation:none;font-size:64px">✓</div><h2>${r[0]} request sent</h2><p style="font-size:21px;margin:0 0 22px">${r[1]}</p><button class="big white" data-act="ovlok">OK</button><button class="big" style="background:#0003" data-act="ovlundo" data-v="${k}">Cancel request</button>`);
+ speak(r[1])}
+function offAlert(){if(S.role==='caregiver'){toast('Arindam · watch',S.motion==='freeze'?'He is freezing. His steps have stopped.':'He is going “off”. Movements slowing.');return}const fr=S.motion==='freeze';
+ ovl(`<div class="ring" style="animation:none;font-size:56px">!</div><h2>You are going “off”</h2><p style="font-size:20px;margin:0 0 20px">${fr?'Your steps have stopped. Stand still, shift your weight, count “one, two” out loud, then step.':'Your movements are getting slower.'} Please sit down somewhere safe.</p><button class="big white" data-act="takeNow">Take my dose now</button><button class="big" style="background:#0003" data-act="tellFam">Let my family know</button><button class="big" style="background:transparent;border:2px solid #fff6" data-act="ovlok">Close</button>`);
+ speak('You are going off. Please sit down somewhere safe.')}
 function setMotion(m){S.motion=m;
- if(m==='wearing'||m==='freeze'){toast('Watch','“Off” period detected from your wrist movement.')}
+ if(m==='wearing'||m==='freeze'){offAlert()}
  if(m==='tremor')toast('Watch','Tremor at 5 shakes a second. Added to your doctor report.');
  if(m==='dysk')toast('Watch','Extra movements, as forecast after your dose. Logged.');
- if(m==='fall'){alertFam('Fall detected by watch.');sosStart('fall detected by watch')}
+ if(m==='wearing')S.wev.unshift({t:fmt(S.now),m:'Wearing off: movements slowing'});if(m==='freeze')S.wev.unshift({t:fmt(S.now),m:'Freezing: steps stopped',w:1});if(m==='tremor')S.wev.unshift({t:fmt(S.now),m:'Tremor, 5 shakes a second'});if(m==='dysk')S.wev.unshift({t:fmt(S.now),m:'Extra movements (dyskinesia)'});
+ if(m==='fall'){alertFam('Fall detected by watch in the '+roomName(curRoom().r)+'.');S.wev.unshift({t:fmt(S.now),m:'Fall detected in the '+roomName(curRoom().r),w:1});if(S.role==='caregiver'){S.tab='home';toast('Urgent','Arindam may have fallen.')}else sosStart('fall detected by watch')}
  render()}
 function takeDue(){const d=S.doses.find(d=>d.st==='due');if(d){d.st='taken';d.at=S.now;alertFam('Arindam took his '+d.label+' dose.')}if(S.motion==='wearing'||S.motion==='freeze')S.motion='on'}
 
+$('#app').addEventListener('click',()=>setTimeout(sync,60),true);
 $('#app').addEventListener('click',e=>{if(S.paused&&S.hfWant&&!S.hf&&D&&!e.target.closest('[data-act=hf]')){S.paused=false;D.start().then(()=>{S.hf=true;S.micMsg='';stat();render()}).catch(()=>{})}const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v,i=+b.dataset.i;
  if(a==='tab'){if(v!=='sign'){camStop();if(S.sg==='link'||S.sg==='sign')S.sg='idle'}S.tab=v}
  else if(a==='taken'){S.doses[i].st='taken';S.doses[i].at=S.now;alertFam('Arindam took his '+S.doses[i].label+' dose.');if(S.motion==='wearing'||S.motion==='freeze')S.motion='on';toast('Dose recorded','Well done. I\'ll check on you in 30 minutes.')}
- else if(a==='takeNow'){takeDue();toast('Dose taken','It should start working in about 30 minutes. Sit and rest till then.')}
+ else if(a==='takeNow'){ovlClose();takeDue();toast('Dose taken','It should start working in about 30 minutes. Sit and rest till then.')}
  else if(a==='miss'){const d=S.doses.find(d=>d.st==='due');if(d){d.st='missed';alertFam('Missed dose: '+d.label+' not marked taken after 30 min.')}toast('Alert sent to Mitali','The 12 PM dose was not marked as taken.')}
- else if(a==='tellFam'){alertFam('Arindam is going “off” and is resting.');toast('Family told','Mitali knows you are resting. She will only call if you ask.')}
+ else if(a==='tellFam'){ovlClose();alertFam('Arindam is going “off” and is resting.');toast('Family told','Mitali knows you are resting. She will only call if you ask.')}
  else if(a==='mood'){S.mood=v;toast('Mood saved','Added to today\'s diary.')}
  else if(a==='sym')S.sym[v]=!S.sym[v];
- else if(a==='role'){S.role=v;S.tab='home'}
+ else if(a==='role'){S.role=v;S.tab='home';if(S.rec==='on')try{mr.stop()}catch(_){}if(v==='patient')setTimeout(inboxShow,400)}
+ else if(a==='room'){if(v==='longbath')S.roomLog.push({h:S.now-25/60,r:'bath'});else if(curRoom().r!==v)S.roomLog.push({h:S.now,r:v});if(v==='out')alertFam('Arindam left home (GPS).')}
+ else if(a==='vmrec'){vmRec();return}
+ else if(a==='vmdel'){S.draft=null;S.rec='idle'}
+ else if(a==='vmsend'){const d=S.draft;S.draft=null;S.rec='idle';vmDeliver({me:1,kind:'audio',url:d.url,blob:d.blob,dur:d.dur,t:fmt(S.now)});return}
+ else if(a==='vmplay'){vmPlay(v==='draft'?S.draft:S.vm[+v]);return}
+ else if(a==='cgquick'){vmDeliver({me:1,kind:'tts',text:v,t:fmt(S.now)});return}
+ else if(a==='cgremind'){const d=S.doses[i];vmDeliver({me:1,kind:'tts',text:'Arindam, it is time for your '+d.label+' medicine. Please take it with water.',t:fmt(S.now)});return}
+ else if(a==='cgcall'){toast('Calling Arindam','His phone answers on speaker automatically.');}
+ else if(a==='cgok'){S.motion='on';alertFam('Mitali cleared the fall alert: Arindam is okay.')}
+ else if(a==='dv'){S.dv[v]=!S.dv[v];toast('Devices',({fall:'Fall detection',tremor:'Tremor tracking',buzz:'Medicine buzz',blink:'Blink SOS',loc:'Room tracking',share:'Location sharing with Rohan'})[v]+(S.dv[v]?' is on.':' is off.'))}
+ else if(a==='dvact'){const M={findw:['Watch','The watch is ringing for 30 seconds.'],sync:['Synced','All readings are up to date.'],calib:['Glasses','Ask Arindam to look at the dot on his phone for 10 seconds.'],ring:['Phone','Arindam\'s phone is ringing at full volume.'],loud:['Phone','Volume set to 90%.'],lock:['Phone','Extra-large text turned on for Arindam.']};
+  if(v==='watch'||v==='glass'){S.dv[v]=!S.dv[v];toast('Devices',(v==='watch'?'Watch':'Glasses')+(S.dv[v]?' reconnected.':' turned off.'))}else toast(M[v][0],M[v][1])}
+ else if(a==='inplay'){const m=S.vm.find(x=>x.me&&!x.opened);if(m){m.opened=m.heard=true;vmPlay(m)}ovlClose();setTimeout(inboxShow,800);return}
+ else if(a==='inok'){const m=S.vm.find(x=>x.me&&!x.opened);if(m)m.opened=m.heard=true;S.vm.push({me:0,t:fmt(S.now),text:'Replied: I am okay.'});alertFam('Arindam replied: I am okay.');ovlClose();toast('Sent','Mitali knows you are okay.');setTimeout(inboxShow,600)}
  else if(a==='sos')sosStart('SOS button');
+ else if(a==='req'){request(v);return}
+ else if(a==='ovlok'){ovlClose();return}
+ else if(a==='ovlundo'){ovlClose();alertFam('Request cancelled.');if(v==='pain')S.sym['Pain']=false;toast('Cancelled','Mitali has been told you are fine.')}
  else if(a==='sosCancel'){elog('SOS cancelled');sosEnd('Cancelled. No one was called.');return}
  else if(a==='sosNow'){sosSend();return}
  else if(a==='sosDone'){alertFam('Arindam says he is okay.');sosEnd('Your family knows you are okay.');return}
@@ -521,10 +811,11 @@ function bindHold(){const h=$('#hold');if(!h)return;
  h.onpointerup=h.onpointercancel=()=>{if(!hs)return;const s=(performance.now()-hs)/1000;hs=0;lid(0);blink(s)};
  h.oncontextmenu=e=>e.preventDefault()}
 
-if(['devices','meds','day','care','sign','voice'].includes(location.hash.slice(1)))S.tab=location.hash.slice(1);
-window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(V[t]){S.tab=t;render()}});
+if(window.CM_ROLE==='caregiver')S.role='caregiver';
+{const hs=location.hash.slice(1);if(['chealth','loc','msg','cdev','caregiver'].includes(hs)){S.role='caregiver';S.tab=hs==='caregiver'?'home':hs}else if(['devices','meds','day','care','sign','voice'].includes(hs))S.tab=hs}
+window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t==='caregiver'){S.role='caregiver';S.tab='home';render()}else if(V[t]){if(['chealth','loc','msg','cdev'].includes(t))S.role='caregiver';S.tab=t;render()}});
 render();
-setTimeout(()=>toast('“Off” prediction','Your 8 AM dose is wearing off. “Off” expected around 12 PM.'),900);
+setTimeout(()=>{if(S.role!=='caregiver')toast('“Off” prediction','Your 8 AM dose is wearing off. “Off” expected around 12 PM.')},900);
 }
 </script>
 </body>
