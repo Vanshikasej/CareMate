@@ -125,7 +125,7 @@ CareMate follows a progressive support model.
 - Emergency assistance through Blink SOS
 - Caregiver-assisted monitoring
 
-## Live Prototype & Wireframes
+## Live Prototype 
 
 - **Live Application:** [https://vanshikasej.github.io/CareMate/](https://vanshikasej.github.io/CareMate/)
 
